@@ -1,0 +1,78 @@
+"use client";
+
+import { motion } from "framer-motion";
+import Image from "next/image";
+
+const galleryImages = [
+  { src: "/images/electricalwork.png", alt: "On-site electrical work" },
+  { src: "/images/work-photo-1.webp", alt: "Electrical installations" },
+  { src: "/images/work-photo-4.webp", alt: "Electrical panel & wiring" },
+];
+
+export default function Gallery() {
+  return (
+    <section id="gallery" className="py-28 bg-white">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-12 h-[2px] bg-secondary" />
+              <span className="text-secondary text-sm font-bold tracking-[0.2em] uppercase font-[family-name:var(--font-space-grotesk)]">
+                Our Work
+              </span>
+            </div>
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-dark leading-[1.05] font-[family-name:var(--font-space-grotesk)]">
+              Recent{" "}
+              <span className="text-primary">projects.</span>
+            </h2>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+          >
+            <a
+              href="https://www.instagram.com/royale__electrical_group"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 border border-dark/20 text-dark px-6 py-3 text-sm font-bold hover:bg-dark hover:text-white transition-all font-[family-name:var(--font-space-grotesk)]"
+            >
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+              Follow on Instagram
+            </a>
+          </motion.div>
+        </div>
+
+        {/* Clean equal grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {galleryImages.map((image, idx) => (
+            <motion.div
+              key={image.src}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              className="relative aspect-square overflow-hidden group"
+            >
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-dark/0 group-hover:bg-dark/50 transition-all duration-500" />
+              <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                <p className="text-white font-bold font-[family-name:var(--font-space-grotesk)]">{image.alt}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
